@@ -12,8 +12,8 @@ from html import unescape
 ROOT = Path(__file__).parents[1]
 SCRIPT = ROOT / "scripts" / "validate_site.py"
 CHECKIN_LINKS = {
-    "index.html": ("https://agentmesh360.com/app/#check-in", "Check in"),
-    "en/index.html": ("https://agentmesh360.com/app/#check-in", "Check in"),
+    "index.html": ("https://agentmesh360.com/app/?lang=zh-CN#check-in", "今日签到"),
+    "en/index.html": ("https://agentmesh360.com/app/?lang=en#check-in", "Check in"),
     "zh/index.html": ("https://agentmesh360.com/app/?lang=zh-CN#check-in", "今日签到"),
     "ja/index.html": ("https://agentmesh360.com/app/?lang=ja#check-in", "毎日チェックイン"),
     "ko/index.html": ("https://agentmesh360.com/app/?lang=ko#check-in", "출석 체크"),
@@ -203,11 +203,7 @@ def _write_contract_site(
     extra_route: bool = False,
 ) -> None:
     localized_tokens = {
-        "index.html": (
-            "active monthly pass",
-            "complete signed narration",
-            "three independent human",
-        ),
+        "index.html": ("有效月卡", "完整签名讲稿", "三次独立人工"),
         "en/index.html": (
             "active monthly pass",
             "complete signed narration",
@@ -301,7 +297,7 @@ def test_current_site_publishes_real_dual_format_customer_case() -> None:
         assert "1080 × 1920" in case
         for target in posters:
             assert f"/{target}" in case
-        prefix = "" if relative in ("index.html", "en/index.html") else relative.split("/")[0] + "/"
+        prefix = "zh/" if relative in ("index.html", "zh/index.html") else ("" if relative == "en/index.html" else relative.split("/")[0] + "/")
         for slug in ("difficult-task-landscape", "difficult-task-portrait"):
             assert f'href="/{prefix}videos/{slug}/"' in case
 
@@ -373,10 +369,10 @@ def test_course_videos_have_dedicated_localized_watch_pages_and_matching_sitemap
 def test_current_site_localizes_dual_format_platform_labels() -> None:
     expected = {
         "index.html": (
-            "YOUTUBE · 16:9 · 04:48",
-            "<h3>YouTube landscape</h3>",
-            "TIKTOK · 9:16 · 04:48",
-            "<h3>TikTok portrait</h3>",
+            "BILIBILI · 16:9 · 04:48",
+            "<h3>B 站横版</h3>",
+            "XIAOHONGSHU · 9:16 · 04:48",
+            "<h3>小红书竖版</h3>",
         ),
         "en/index.html": (
             "YOUTUBE · 16:9 · 04:48",
@@ -434,11 +430,7 @@ def test_current_site_installs_then_onboards_before_conditional_login() -> None:
 
 def test_current_site_publishes_three_human_gates_in_every_language() -> None:
     required = {
-        "index.html": (
-            "Creative Brief",
-            "10 credits",
-            "complete signed narration",
-        ),
+        "index.html": ("Creative Brief", "10 credits", "完整签名讲稿"),
         "en/index.html": ("Creative Brief", "10 credits", "complete signed narration"),
         "zh/index.html": ("Creative Brief", "10 credits", "完整签名讲稿"),
         "ja/index.html": ("Creative Brief", "10 credits", "署名脚本全文"),
@@ -513,8 +505,8 @@ def test_current_site_metadata_describes_the_commercial_product() -> None:
 
 def test_current_site_links_every_language_directly_to_pass_purchase() -> None:
     purchase_urls = {
-        "index.html": "https://agentmesh360.com/app/#pricing",
-        "en/index.html": "https://agentmesh360.com/app/#pricing",
+        "index.html": "https://agentmesh360.com/app/?lang=zh-CN#pricing",
+        "en/index.html": "https://agentmesh360.com/app/?lang=en#pricing",
         "zh/index.html": "https://agentmesh360.com/app/?lang=zh-CN#pricing",
         "ja/index.html": "https://agentmesh360.com/app/?lang=ja#pricing",
         "ko/index.html": "https://agentmesh360.com/app/?lang=ko#pricing",
