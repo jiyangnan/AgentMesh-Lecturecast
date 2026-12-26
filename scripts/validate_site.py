@@ -30,11 +30,7 @@ COMMERCIAL_REQUIRED_PAGE_TOKENS = (
     "PNG",
 )
 COMMERCIAL_LOCALIZED_TOKENS = {
-    Path("index.html"): (
-        "active monthly pass",
-        "complete signed narration",
-        "three independent human",
-    ),
+    Path("index.html"): ("有效月卡", "完整签名讲稿", "三次独立人工"),
     Path("zh/index.html"): ("有效月卡", "完整签名讲稿", "三次独立人工"),
     Path("en/index.html"): (
         "active monthly pass",
